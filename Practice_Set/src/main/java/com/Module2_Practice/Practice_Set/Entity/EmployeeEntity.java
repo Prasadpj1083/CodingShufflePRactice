@@ -1,10 +1,9 @@
 package com.Module2_Practice.Practice_Set.Entity;
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
@@ -21,10 +20,11 @@ public class EmployeeEntity {
     private String email;
     private   int age;
     private LocalDateTime localDateTime;
+    @JsonProperty("isActive")
     private boolean isActive;
 
-
-    public EmployeeEntity (){
+    public EmployeeEntity(){
 
     }
+
 }
