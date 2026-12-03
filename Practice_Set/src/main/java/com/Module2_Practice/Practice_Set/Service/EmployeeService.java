@@ -11,6 +11,7 @@ import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -26,9 +27,10 @@ public class EmployeeService {
         this.modelMapper = modelMapper;
     }
 
-    public EmployeeDTO getEmployeeId(Long id) {
-        EmployeeEntity employeeEntity= empolyeeReporitory.findById(id).orElse(null);
-        return modelMapper.map(employeeEntity,EmployeeDTO.class);
+    public Optional<EmployeeDTO> getEmployeeId(Long id) {
+      // EmployeeEntity employeeEntity= empolyeeReporitory.findById(id).map(employeeEntity1 ->modelMapper.map(employeeEntity,EmployeeDTO.class);
+//)
+         return empolyeeReporitory.findById(id).map(employeeEntity -> modelMapper.map(employeeEntity,EmployeeDTO.class));
 
     }
 
